@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download the Averon Deals App</title>
+  <meta name="description" content="Install the Averon Deals app on your phone or computer in one tap." />
+  <link rel="icon" type="image/png" href="/averon-logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:linear-gradient(160deg,#0f172a,#1e293b);color:#fff;display:flex;align-items:center;justify-content:center;padding:24px}
+    .card{width:100%;max-width:420px;text-align:center}
+    .logo{width:96px;height:96px;border-radius:24px;box-shadow:0 12px 30px rgba(0,0,0,.4);margin-bottom:18px}
+    h1{font-size:26px;margin:0 0 8px;font-weight:800}
+    p.sub{color:#cbd5e1;margin:0 0 28px;line-height:1.5}
+    .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;border-radius:14px;border:0;font:700 17px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;text-decoration:none;background:#f59e0b;color:#0f172a;box-shadow:0 10px 25px rgba(245,158,11,.35)}
+    .btn:disabled{opacity:.5;cursor:default}
+    .btn-alt{background:transparent;color:#fff;border:1px solid #475569;box-shadow:none;margin-top:12px;font-weight:600;font-size:15px}
+    .panel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px;margin-top:24px;text-align:left;display:none}
+    .panel.show{display:block}
+    .panel h2{font-size:16px;margin:0 0 10px}
+    .panel ol{margin:0;padding-left:20px;color:#e2e8f0;line-height:1.7;font-size:15px}
+    .msg{margin-top:18px;color:#86efac;font-size:14px;display:none}
+    .features{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left;font-size:14px;color:#e2e8f0}
+    .features div{background:rgba(255,255,255,.05);border-radius:12px;padding:12px}
+    .back{display:inline-block;margin-top:26px;color:#94a3b8;font-size:14px;text-decoration:none}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="logo" src="/averon-logo.png" alt="Averon Deals logo" />
+    <h1>Get the Averon Deals App</h1>
+    <p class="sub">Install our app on your phone or computer for quick access to the latest deals. It's free, with no app store needed.</p>
+
+    <button class="btn" id="installBtn" type="button">Download App</button>
+    <div class="msg" id="doneMsg">App installed! You can open it from your home screen.</div>
+
+    <div class="panel" id="howPanel">
+      <h2 id="howTitle">How to install</h2>
+      <ol id="howSteps"></ol>
+    </div>
+
+    <a class="btn btn-alt" id="apkBtn" href="/averon-deals.apk" download style="display:none;text-decoration:none">Download Android App (APK)</a>
+
+    <div class="features">
+      <div>Home screen icon</div>
+      <div>Fast loading</div>
+      <div>Works offline</div>
+      <div>Free to install</div>
+    </div>
+
+    <a class="back" href="/">← Back to Averon Deals website</a>
+  </main>
+
+  <script>
+    (function () {
+      var deferredPrompt = null;
+      var btn = document.getElementById('installBtn');
+      var panel = document.getElementById('howPanel');
+      var title = document.getElementById('howTitle');
+      var steps = document.getElementById('howSteps');
+      var doneMsg = document.getElementById('doneMsg');
+      var ua = navigator.userAgent || '';
+      var isIOS = /iphone|ipad|ipod/i.test(ua);
+      var isAndroid = /android/i.test(ua);
+      var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
+        });
+      }
+
+      function showSteps(heading, list) {
+        title.textContent = heading;
+        steps.innerHTML = '';
+        list.forEach(function (s) {
+          var li = document.createElement('li');
+          li.textContent = s;
+          steps.appendChild(li);
+        });
+        panel.classList.add('show');
+      }
+
+      // Show the APK button only when the APK file has been uploaded to the site
+      fetch('/averon-deals.apk', { method: 'HEAD' }).then(function (r) {
+        if (r.ok) document.getElementById('apkBtn').style.display = 'flex';
+      }).catch(function () {});
+
+      if (isStandalone) {
+        btn.textContent = 'App is already installed';
+        btn.disabled = true;
+      }
+
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+      });
+
+      window.addEventListener('appinstalled', function () {
+        deferredPrompt = null;
+        btn.style.display = 'none';
+        doneMsg.style.display = 'block';
+      });
+
+      btn.addEventListener('click', function () {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
+          return;
+        }
+        if (isIOS) {
+          showSteps('Install on iPhone / iPad', [
+            'Open this page in Safari (not Chrome).',
+            'Tap the Share button (square with an up arrow).',
+            'Scroll down and tap "Add to Home Screen".',
+            'Tap "Add" in the top-right corner.'
+          ]);
+        } else if (isAndroid) {
+          showSteps('Install on Android', [
+            'Open this page in Chrome.',
+            'Tap the three-dot menu (⋮) at the top-right.',
+            'Tap "Install app" or "Add to Home screen".',
+            'Tap "Install" to confirm.'
+          ]);
+        } else {
+          showSteps('Install on computer', [
+            'Open this page in Chrome or Edge.',
+            'Click the install icon in the address bar (or the three-dot menu).',
+            'Click "Install" to confirm.'
+          ]);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

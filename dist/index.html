@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/averon-logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Averon" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <title>Averon Deals - Verified Tech Deals, Electronics & Clearance Sales</title>
+    <meta name="description" content="Discover unbeatable discounts on smartphones, laptops, audio, smart home and gaming accessories at Averon Deals." />
+    <!-- Official Google Identity Services SDK for Real Google Sign-In -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script type="module" crossorigin src="/assets/index-B3rDUxhG.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-IWFOw7nE.css">
+      <style id="mobile-fix">
+      html, body { overflow-x: hidden; max-width: 100%; }
+      @media (max-width: 639px) {
+        header.sticky > div { gap: 6px !important; padding-left: 10px !important; padding-right: 10px !important; }
+        /* Support link: icon only on phones (text hidden) */
+        header .shrink-0 > a span { display: none !important; }
+        header .shrink-0 > a { padding: 6px !important; gap: 0 !important; }
+        /* Log In button compact */
+        header .shrink-0 > button { padding: 6px 10px !important; font-size: 12px !important; }
+      }
+      @media (max-width: 420px) {
+        /* Hide brand name text on very small phones so Log In fits */
+        header > div > div:first-child > div:nth-child(2) > div:nth-child(2) { display: none !important; }
+      }
+    </style>
+  </head>
+  <body class="bg-slate-50 text-slate-900 min-h-screen">
+    <div id="root"></div>
+    <script src="/app-install.js" defer></script>
+  </body>
+</html>
